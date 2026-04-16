@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Calculadora de IMC</title>
+</head>
+<body>
+
+  <h2>Calculadora de IMC</h2>
+
+  <label>Peso (kg):</label>
+  <input type="number" id="peso"><br><br>
+
+  <label>Altura (m):</label>
+  <input type="number" step="0.01" id="altura"><br><br>
+
+  <button onclick="calcularIMC()">Calcular</button>
+
+  <h3 id="resultado"></h3>
+
+  <script>
+    function calcularIMC() {
+      let peso = parseFloat(document.getElementById("peso").value);
+      let altura = parseFloat(document.getElementById("altura").value);
+
+      if (!peso || !altura) {
+        document.getElementById("resultado").innerText = "Preencha todos os campos!";
+        return;
+      }
+
+      let imc = peso / (altura * altura);
+      let mensagem = "";
+
+      // Estrutura de decisão
+      if (imc < 18.5) {
+        mensagem = "Abaixo do peso";
+      } else if (imc >= 18.5 && imc <= 25) {
+        mensagem = "Peso ideal";
+      } else {
+        mensagem = "Acima do peso";
+      }
+
+      document.getElementById("resultado").innerText =
+        `IMC: ${imc.toFixed(2)} - ${mensagem}`;
+    }
+  </script>
+
+</body>
+</html>
